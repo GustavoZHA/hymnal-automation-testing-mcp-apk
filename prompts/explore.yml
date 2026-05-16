@@ -1,0 +1,70 @@
+version: "1.0"
+description: >
+  Automated AI-driven exploratory testing workflow for the Hymnal Android app.
+  The AI agent should intelligently navigate through all accessible screens,
+  validate UI elements, test user interactions, detect crashes, and capture screenshots.platform: "android"
+device_name: "Pixel 8 Pro API 33"
+bundle_id: "com.pentecostal.himnarioprincipal"
+
+# Screen-based workflow - prompts grouped by screen
+workflow:
+
+  LaunchScreen:
+    - Launch the application
+    - Wait for the app to fully load
+    - Take a screenshot of the launch screen
+
+  HomeScreenExploration:
+    - Explore all visible buttons, menus, tabs, and cards
+    - Tap each visible navigation item one by one
+    - Validate screen transitions
+    - Return back after each exploration
+    - Scroll vertically and horizontally if possible
+    - Open side menu or drawer if available
+    - Take screenshots after every major interaction
+
+  SearchFeatureTesting:
+    - If search functionality exists:
+        - Tap the search field
+        - Search for "Gracias"
+        - Validate search results appear
+        - Open a search result
+        - Return to previous screen
+
+  HymnListExploration:
+    - Scroll through the hymn list
+    - Open random hymns from different sections
+    - Validate hymn content is displayed correctly
+    - Test back navigation
+    - Repeat for at least 5 hymns
+
+  FavoritesFeature:
+    - If favorite/bookmark feature exists:
+        - Add a hymn to favorites
+        - Navigate to favorites section
+        - Validate hymn appears in favorites
+        - Remove hymn from favorites
+        - Validate removal
+
+  SettingsScreenTesting:
+    - Navigate to settings screen if available
+    - Explore all available settings
+    - Toggle switches one by one
+    - Validate no crashes occur
+    - Return settings to original state where applicable
+
+  OfflineAndRecoveryTesting:
+    - Simulate temporary backgrounding of the app
+    - Restore the app
+    - Validate session recovery
+    - Validate current screen state is preserved
+
+  DeepExploration:
+    - Continue exploring unexplored clickable elements
+    - Recursively navigate through accessible screens
+    - Avoid infinite navigation loops
+    - Record unknown screens and interactions
+    - Capture screenshots for every new screen discovered
+
+  Final:
+    - Descript exploratory results and create yml with different workflow
